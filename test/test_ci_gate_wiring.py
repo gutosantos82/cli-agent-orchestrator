@@ -537,7 +537,7 @@ def test_only_the_3_12_unit_leg_measures_coverage():
 # no version name, so this cannot see it.
 _READS_PYTHON_VERSION = re.compile(
     r"\b(?:version_info|hexversion|python_version(?:_tuple)?)\b"
-    r"|\bsys\.version\b|\bsys\.implementation\.version\b"
+    r"|\bsys\.version\b|\bimplementation\.version\b"
 )
 
 
@@ -567,6 +567,7 @@ def test_no_source_module_branches_on_the_python_version():
         "from platform import python_version\n",
         "import sys\nOLD = sys.version.startswith('3.11')\n",
         "import sys\nNEW = sys.implementation.version >= (3, 12)\n",
+        "from sys import implementation\nNEW = implementation.version >= (3, 12)\n",
     ],
 )
 def test_the_version_guard_catches_each_way_to_read_the_python_version(source: str):
